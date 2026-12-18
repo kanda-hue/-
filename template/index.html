@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物件紹介プレゼン</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: #f2f2f2;
+    scroll-behavior: smooth;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  section.slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    break-inside: avoid;
+  }
+  h1 { font-size: 2.4rem; color: #222; margin-bottom: 16px; }
+  h2 { font-size: 1.8rem; color: #222; margin-bottom: 24px; }
+  p.lead { font-size: 1.1rem; color: #555; max-width: 560px; line-height: 1.8; margin-bottom: 20px; }
+  .badge {
+    display: inline-block;
+    background: #333;
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  /* slide 1 */
+  #slide1 { background: linear-gradient(135deg, #222, #666); color: #fff; }
+  #slide1 h1 { color: #fff; }
+  #slide1 p.lead { color: #ddd; }
+
+  /* slide 2: 間取りと設備 / slide 3: 間取り図 */
+  .photo {
+    width: 320px;
+    max-width: 90vw;
+    height: auto;
+    border: 3px solid #333;
+    margin-bottom: 24px;
+  }
+  .slide2-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .slide2-row .photo { margin-bottom: 0; }
+  .equip-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 240px;
+    text-align: left;
+  }
+  .equip-list li {
+    background: #e0e0e0;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    color: #222;
+  }
+
+  /* slide 4: 周辺地図 */
+  .map {
+    width: 360px;
+    height: 260px;
+    background: #ececec;
+    border: 3px solid #222;
+    position: relative;
+    overflow: hidden;
+  }
+  .road {
+    position: absolute;
+    background: #999;
+  }
+  .road.h { width: 100%; height: 18px; top: 130px; left: 0; }
+  .road.v { width: 18px; height: 100%; top: 0; left: 170px; }
+  .pin {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50% 50% 50% 0;
+    background: #777;
+    transform: rotate(-45deg);
+  }
+  .pin.home { top: 108px; left: 180px; background: #222; }
+  .pin.station { top: 40px; left: 60px; }
+  .pin.store { top: 190px; left: 260px; }
+  .label {
+    position: absolute;
+    font-size: 0.7rem;
+    color: #333;
+  }
+
+  /* slide 5 */
+  table.info {
+    width: 100%;
+    max-width: 420px;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+  table.info td {
+    border: 1px solid #ccc;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+  table.info td.k { background: #e0e0e0; width: 40%; color: #222; font-weight: bold; }
+
+  @media print {
+    @page { size: A4 landscape; margin: 0; }
+    body { background: #fff; }
+    section.slide {
+      min-height: 100vh;
+      height: 100vh;
+      max-height: 100vh;
+      padding: 20px 40px;
+      page-break-after: always;
+      break-after: page;
+    }
+    section.slide:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 10px; }
+    h2 { font-size: 1.5rem; margin-bottom: 14px; }
+    p.lead { font-size: 0.95rem; margin-bottom: 12px; }
+    .photo, img { max-width: 70%; max-height: 40vh; width: auto; }
+    .map { width: 280px; height: 180px; }
+    table.info { max-width: 360px; }
+    table.info td { padding: 6px 12px; font-size: 0.85rem; }
+    .equip-list { gap: 6px 10px; }
+    .equip-list li { padding: 4px 10px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<section class="slide" id="slide1">
+  <div class="badge">{{会社名}}</div>
+  <h1>{{物件名}}</h1>
+  <p class="lead">間取り：{{間取り}}　{{時点}}</p>
+</section>
+
+<section class="slide" id="slide2">
+  <h2>間取りと設備</h2>
+  <div class="slide2-row">
+    <img src="{{写真:外観}}" alt="外観写真" class="photo">
+    <ul class="equip-list">
+      <li>{{設備1}}</li>
+      <li>{{設備2}}</li>
+      <li>{{設備3}}</li>
+      <li>{{設備4}}</li>
+      <li>{{設備5}}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="slide3">
+  <h2>間取り図</h2>
+  <img src="{{写真:間取り}}" alt="間取り写真" class="photo">
+  <p class="lead">{{間取り}}・専有面積 {{面積}}㎡</p>
+</section>
+
+<section class="slide" id="slide4">
+  <h2>周辺地図</h2>
+  <div class="map">
+    <div class="road h"></div>
+    <div class="road v"></div>
+    <div class="pin home"></div>
+    <div class="pin station"></div>
+    <div class="pin store"></div>
+    <div class="label" style="top:60px; left:85px;">{{最寄駅}}</div>
+    <div class="label" style="top:160px; left:185px;">本物件</div>
+    <div class="label" style="top:210px; left:230px;">{{周辺施設}}</div>
+  </div>
+  <p class="lead">{{最寄駅}}まで徒歩{{徒歩分}}分。{{周辺説明}}</p>
+</section>
+
+<section class="slide" id="slide5">
+  <h2>物件概要</h2>
+  <table class="info">
+    <tr><td class="k">家賃</td><td>{{家賃}}万円</td></tr>
+    <tr><td class="k">面積</td><td>{{面積}}㎡</td></tr>
+    <tr><td class="k">間取り</td><td>{{間取り}}</td></tr>
+    <tr><td class="k">築年数</td><td>{{築年数}}</td></tr>
+    <tr><td class="k">最寄駅</td><td>{{最寄駅}} 徒歩{{徒歩分}}分</td></tr>
+  </table>
+  <p class="lead">お問い合わせはお気軽にどうぞ。</p>
+</section>
+
+</body>
+</html>
